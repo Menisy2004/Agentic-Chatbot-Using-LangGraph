@@ -39,11 +39,9 @@ TOOLS_REQUIRING_APPROVAL = {'get_stock_price'}
 
 
 
-# Embeddings and vector db
-embeddings = HuggingFaceEndpointEmbeddings(
-    model="BAAI/bge-small-en-v1.5",
-    provider="hf-inference",
-)
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
+
+embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
 
 
 
