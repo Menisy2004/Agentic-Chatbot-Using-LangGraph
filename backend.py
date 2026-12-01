@@ -8,6 +8,7 @@ from dotenv import load_dotenv
 
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langchain_groq import ChatGroq
+from langchain_huggingface import HuggingFaceEndpointEmbeddings
 from langgraph.prebuilt import ToolNode, tools_condition
 from langchain_tavily import TavilySearch
 from langchain_core.tools import tool
@@ -39,7 +40,10 @@ TOOLS_REQUIRING_APPROVAL = {'get_stock_price'}
 
 
 # Embeddings and vector db
-embeddings = HuggingFaceEmbeddings(model="BAAI/bge-small-en-v1.5")
+embeddings = HuggingFaceEndpointEmbeddings(
+    model="BAAI/bge-small-en-v1.5",
+    provider="hf-inference",
+)
 
 
 
